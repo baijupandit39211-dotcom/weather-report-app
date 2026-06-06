@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Weather App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #00feba, #5b548a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 470px;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .weather__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .weather__search {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            width: 100%;
+        }
+        .weather__searchform {
+            border: none;
+            background: transparent;
+            color: #fff;
+            padding: 0.5rem;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .weather__searchform::placeholder {
+            color: #ddd;
+        }
+        .weather__units {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .weather__units button {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .weather__units button:hover {
+            transform: scale(1.1);
+        }
+        .weather__body {
+            text-align: center;
+        }
+        .weather__icon img {
+            width: 120px;
+            margin-top: 1rem;
+        }
+        .weather__temperature {
+            font-size: 4rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        .weather__forecast {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .weather__details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .weather__card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .weather__card i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        .past-weather {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .past-weather button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .past-weather button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="weather__header">
+            <div class="weather__search">
+                <input type="text" placeholder="Enter city name" class="weather__searchform">
+                <button class="weather__searchbutton"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="weather__units">
+                <button class="weather_unit_celsius">&deg;C</button>
+                <button class="weather_unit_fahrenheit">&deg;F</button>
+            </div>
+        </div>
+        <div class="weather__body">
+            <h2 class="weather__city"></h2>
+            <div class="weather__datetime"></div>
+            <div class="weather__icon"></div>
+            <div class="weather__temperature"></div>
+            <div class="weather__forecast"></div>
+            <div class="weather__details">
+                <div class="weather__card weather__realfeel">
+                    <i class="fas fa-thermometer-half"></i>
+                    <div>
+                        <p>Real Feel</p>
+                        <p class="weather__realfeel-value"></p>
+                    </div>
+                </div>
+                <div class="weather__card weather__humidity">
+                    <i class="fas fa-tint"></i>
+                    <div>
+                        <p>Humidity</p>
+                        <p class="weather__humidity-value"></p>
+                    </div>
+                </div>
+                <div class="weather__card weather__wind">
+                    <i class="fas fa-wind"></i>
+                    <div>
+                        <p>Wind Speed</p>
+                        <p class="weather__wind-value"></p>
+                    </div>
+                </div>
+                <div class="weather__card weather__pressure">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <div>
+                        <p>Pressure</p>
+                        <p class="weather__pressure-value"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="past-weather">
+            <button onclick="location.href='past.php'">View Past Weather Data</button>
+        </div>
+    </div>
+    <script src="Baiju_Pandit.js"></script>
+</body>
+</html>

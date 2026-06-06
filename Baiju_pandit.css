@@ -1,0 +1,212 @@
+* Weather App Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #00feba, #5b548a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 470px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.weather__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.weather__search {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    width: 100%;
+}
+
+.weather__searchform {
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 0.5rem;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+}
+
+.weather__searchform::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.weather__searchbutton {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.weather__units {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.weather__units button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.weather__units button:hover {
+    transform: scale(1.1);
+}
+
+.weather__body {
+    text-align: center;
+}
+
+.weather__city {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.weather__datetime {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.weather__icon img {
+    width: 120px;
+    margin-top: 1rem;
+}
+
+.weather__temperature {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+.weather__forecast {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+}
+
+.weather__details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.weather__card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.weather__card:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.weather__card i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.weather__card p:first-child {
+    font-size: 0.8rem;
+    margin-bottom: 0.2rem;
+}
+
+.weather__card p:last-child {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.past-weather {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.past-weather button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.past-weather button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    50% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.loading {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .weather__temperature {
+        font-size: 3rem;
+    }
+
+    .weather__details {
+        grid-template-columns: 1fr;
+    }
+}
